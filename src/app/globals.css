@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+:root {
+  /* Core Brand Tokens */
+  --deep-forest: #11171C;             /* Charcoal (High contrast elements) */
+  --warm-ivory: #F7F5F0;              /* Warm White (Main background) */
+  --forest-mist: #172A3A;             /* Deep Navy (Authority / Dark sections) */
+  --sage: #66727D;                    /* Soft Slate (Supporting text / borders) */
+  --terracotta: #52758A;              /* Muted Blue (Primary accent & personality) */
+  --stone: #C8B99A;                   /* Warm Sand (Subtle accent details) */
+
+  /* Functional Tints & Variants (Optimized for Dark & Light UI Contrast) */
+  --deep-forest-hover: #1e262e;       /* Surface tint for dark cards */
+  --deep-forest-muted: rgba(247, 245, 240, 0.12); /* Subtle light border on dark UI */
+
+  --warm-ivory-light: #ffffff;        /* Pure white for elevated inner cards */
+  --warm-ivory-dark: #ebe7de;         /* Soft ivory for hovered card containers */
+
+  --forest-mist-light: #B8C4CE;       /* Softened light blue-gray for body text on dark surfaces */
+  --forest-mist-subtle: rgba(82, 117, 138, 0.15); /* Light blue badge fill */
+
+  --sage-light: #D5DCDF;              /* Soft slate tint for subtle dividers */
+  --sage-subtle: rgba(102, 114, 125, 0.12); /* Subtle active pill backgrounds */
+
+  --terracotta-hover: #436173;        /* Slightly darker blue for button hovers */
+  --terracotta-subtle: rgba(82, 117, 138, 0.12); /* Soft accent container tint */
+
+  --stone-light: #e6dfd1;             /* Light sand background tint */
+  --stone-dark: #A89878;              /* Contrast sand divider/border */
+}
+
+/*
+  Tailwind v4 theme mappings
+*/
+@theme {
+  --color-deep-forest: var(--deep-forest);
+  --color-deep-forest-hover: var(--deep-forest-hover);
+  --color-deep-forest-muted: var(--deep-forest-muted);
+
+  --color-warm-ivory: var(--warm-ivory);
+  --color-warm-ivory-light: var(--warm-ivory-light);
+  --color-warm-ivory-dark: var(--warm-ivory-dark);
+
+  --color-forest-mist: var(--forest-mist);
+  --color-forest-mist-light: var(--forest-mist-light);
+  --color-forest-mist-subtle: var(--forest-mist-subtle);
+
+  --color-sage: var(--sage);
+  --color-sage-light: var(--sage-light);
+  --color-sage-subtle: var(--sage-subtle);
+
+  --color-terracotta: var(--terracotta);
+  --color-terracotta-hover: var(--terracotta-hover);
+  --color-terracotta-subtle: var(--terracotta-subtle);
+
+  --color-stone: var(--stone);
+  --color-stone-light: var(--stone-light);
+  --color-stone-dark: var(--stone-dark);
+
+  /* Powers `rounded-brand` */
+  --radius-brand: 0.75rem;
+
+  /* Typography variables connected to DM Serif Display & Manrope */
+  --font-heading: var(--font-dm-serif), serif;
+  --font-body: var(--font-manrope), sans-serif;
+  --font-serif: var(--font-dm-serif), serif;
+  --font-sans: var(--font-manrope), sans-serif;
+}
+
+@layer base {
+  html {
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--warm-ivory);
+    color: var(--deep-forest);
+    font-family: var(--font-manrope), sans-serif;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-dm-serif), serif;
+  }
+}
+
+/* --- Hero motion system ---------------------------------------------- */
+@keyframes glow-drift-a {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-4%, 4%) scale(1.08); }
+}
+
+@keyframes glow-drift-b {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(5%, -3%) scale(1.1); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@layer utilities {
+  .animate-glow-drift-a {
+    animation: glow-drift-a 18s ease-in-out infinite;
+  }
+  .animate-glow-drift-b {
+    animation: glow-drift-b 22s ease-in-out infinite;
+  }
+  .animate-float {
+    animation: float 5s ease-in-out infinite;
+  }
+
+  .light-sweep {
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(247, 245, 240, 0.15) 20%,
+      rgba(247, 245, 240, 0.35) 50%,
+      transparent 100%
+    );
+    pointer-events: none;
+  }
+}
+
+@keyframes progress-fill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+ 
+.animate-progress-fill {
+  animation: progress-fill 7s linear forwards;
+}
