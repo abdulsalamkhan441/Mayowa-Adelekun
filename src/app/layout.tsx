@@ -14,7 +14,7 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
-  title: "Winnipeg First-Time Home Buyers | RE/MAX One Group",
+  title: "kim harmatiuk",
   description: "Professional, approachable real estate guidance for first-time buyers in Winnipeg.",
 };
 
