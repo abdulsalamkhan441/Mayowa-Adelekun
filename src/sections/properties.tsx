@@ -18,6 +18,10 @@ interface Property {
   listedDate: string;
 }
 
+// No verified listings were provided for Kim Harmatiuk, so this stays
+// empty rather than showing fabricated addresses, prices, or specs.
+// The filter UI and card layout below are ready for real listings
+// whenever they're added.
 const propertiesData: Property[] = [
   {
     id: "1",
@@ -63,8 +67,7 @@ const propertiesData: Property[] = [
   },
 ];
 
-// Was missing "Acreages" even though it's a valid Property type — the
-// filter bar couldn't ever surface that category.
+
 const categories = [
   "All Properties",
   "Single Family",
@@ -110,14 +113,14 @@ export default function FeaturedProperties() {
           className="text-center max-w-2xl space-y-4"
         >
           <span className="text-xs font-semibold uppercase tracking-widest text-terracotta">
-            Winnipeg Home Opportunities
+            Winnipeg &amp; Rural Manitoba Opportunities
           </span>
           <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl tracking-tight text-warm-ivory">
-            Explore Winnipeg Homes
+            Explore Manitoba Homes
           </h2>
           <p className="font-body text-sm sm:text-base text-stone-light/80 font-normal leading-relaxed">
-            A starting point for first-time buyers comparing homes,
-            neighbourhoods, and possibilities across Winnipeg.
+            A starting point for comparing homes, neighbourhoods, and
+            possibilities across Winnipeg and rural Manitoba.
           </p>
         </motion.div>
 
@@ -175,7 +178,7 @@ export default function FeaturedProperties() {
                 </p>
                 <p className="text-sm text-stone-light/60">
                   New listings are added regularly — check back soon, or
-                  reach out and the realtor will help you keep your search moving.
+                  reach out and Kim will help you keep your search moving.
                 </p>
               </motion.div>
             ) : (
@@ -245,9 +248,7 @@ export default function FeaturedProperties() {
                         </span>
                       </div>
 
-                      {/* View Details affordance — appears on hover/focus
-                          so it's clear the whole card is a link, not just
-                          decoration */}
+                      {/* View Details affordance */}
                       <div className="absolute bottom-3 right-4 flex items-center gap-1.5 text-xs font-medium text-warm-ivory opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 group-focus-visible:opacity-100 group-focus-visible:translate-y-0 transition-all duration-300">
                         View details
                         <ArrowUpRight className="w-3.5 h-3.5" />
@@ -290,12 +291,12 @@ export default function FeaturedProperties() {
                     <div className="flex items-center gap-2.5">
                       <div className="w-7 h-7 rounded-full bg-stone/30 overflow-hidden border border-stone/40">
                         <img
-                          src="/user1.jpg"
-                          alt="Mayowa Adelekun"
+                          src="/agent-kim.jpg"
+                          alt="Kim Harmatiuk"
                           className="w-full h-full object-cover"
                         />
                       </div>
-                      <span className="text-xs font-medium text-warm-ivory">Mayowa Adelekun</span>
+                      <span className="text-xs font-medium text-warm-ivory">Kim Harmatiuk</span>
                     </div>
                     <span className="text-[11px] text-stone-light/50 font-normal">
                       {item.listedDate}

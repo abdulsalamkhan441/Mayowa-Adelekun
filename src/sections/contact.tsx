@@ -5,8 +5,8 @@ import { motion, useReducedMotion } from "framer-motion";
 import {
   ArrowUpRight,
   Phone,
-  Clock,
   Mail,
+  Building2,
   CheckCircle2,
   ChevronDown,
   Loader2,
@@ -54,7 +54,7 @@ export default function ContactSection() {
   const today = useMemo(() => new Date().toISOString().split("T")[0], []);
 
   // How much of the form is filled in — reuses the same thin
-  // gradient-bar language as the testimonials autoplay indicator, so the
+  // gradient-bar language as the approach section's rule accents, so the
   // two sections feel like part of the same system.
   const completion = useMemo(() => {
     const fields: (keyof FormData)[] = [
@@ -134,7 +134,7 @@ export default function ContactSection() {
               Plan Your Next Move
             </span>
             <h2 className="font-heading text-4xl sm:text-5xl lg:text-6xl tracking-tight text-warm-ivory leading-tight">
-              Contact Your Winnipeg Realtor
+              Contact Kim Harmatiuk
             </h2>
           </motion.div>
 
@@ -146,8 +146,8 @@ export default function ContactSection() {
             className="lg:col-span-5 lg:text-right"
           >
             <p className="font-body text-sm sm:text-base text-forest-mist-light font-normal max-w-md lg:ml-auto leading-relaxed">
-              Tell us where you are in your home search and what you need to
-              understand next. We will follow up with practical guidance.
+              Tell Kim where you are in your home search and what you need to
+              understand next. She will follow up with practical guidance.
             </p>
           </motion.div>
         </div>
@@ -178,7 +178,7 @@ export default function ContactSection() {
                 </h3>
                 <p className="font-body text-sm text-forest-mist-light max-w-md">
                   Thank you for reaching out, {formData.name.split(" ")[0] || "there"}.
-                  Your realtor will review your details and be in touch soon.
+                  Kim will review your details and be in touch soon.
                 </p>
                 <button
                   onClick={handleReset}
@@ -302,8 +302,11 @@ export default function ContactSection() {
                           <option value="buying" className="bg-deep-forest">
                             Buying a Home
                           </option>
-                          <option value="first-time" className="bg-deep-forest">
-                            First-Time Buyer Guidance
+                          <option value="selling" className="bg-deep-forest">
+                            Selling a Home
+                          </option>
+                          <option value="rural" className="bg-deep-forest">
+                            Rural / Acreage Property
                           </option>
                           <option value="consultation" className="bg-deep-forest">
                             General Consultation
@@ -366,7 +369,7 @@ export default function ContactSection() {
                       id="message"
                       rows={4}
                       maxLength={500}
-                      placeholder="Tell us about your preferred neighbourhoods or goals..."
+                      placeholder="Tell Kim about your preferred neighbourhoods or goals..."
                       value={formData.message}
                       onChange={(e) => updateField("message", e.target.value)}
                       className="w-full bg-warm-ivory/5 border border-warm-ivory/15 rounded-brand p-4 text-sm text-warm-ivory placeholder:text-forest-mist-light/50 focus:outline-none focus:border-sage focus:ring-1 focus:ring-sage transition-all resize-none"
@@ -417,7 +420,7 @@ export default function ContactSection() {
           >
             <img
               src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1000&auto=format&fit=crop"
-              alt="Winnipeg real estate property preview"
+              alt="Manitoba real estate property preview"
               className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-deep-forest/70 via-deep-forest/10 to-transparent" />
@@ -425,7 +428,7 @@ export default function ContactSection() {
             <div className="absolute top-6 right-6">
               <span className="inline-flex items-center gap-1.5 bg-deep-forest/80 backdrop-blur-md text-warm-ivory text-xs font-semibold px-4 py-2 rounded-full border border-warm-ivory/20 shadow-sm">
                 <span className="w-1.5 h-1.5 rounded-full bg-sage" />
-                Replies within 24 hours
+                Serving Winnipeg &amp; Rural Manitoba
               </span>
             </div>
           </motion.div>
@@ -436,21 +439,21 @@ export default function ContactSection() {
           {[
             {
               icon: Phone,
-              title: "Call a Realtor",
-              lines: ["Mobile: (204) 990-2732", "Direct: (204) 800-5728"],
-              href: "tel:+12049902732",
-            },
-            {
-              icon: Clock,
-              title: "Working Hours",
-              lines: ["Monday – Saturday: 8am – 6pm", "Sunday: By Appointment"],
-              href: undefined,
+              title: "Call Kim",
+              lines: ["204-997-3050", "204-444-4658"],
+              href: "tel:12049973050",
             },
             {
               icon: Mail,
-              title: "Website & Office",
-              lines: ["realhomeinvestments.com", "96 Nature Park Way, Winnipeg", "License #: RW-2511185"],
-              href: "https://realhomeinvestments.com",
+              title: "Email Kim",
+              lines: ["kimharmatiuk@royallepage.ca"],
+              href: "mailto:kimharmatiuk@royallepage.ca",
+            },
+            {
+              icon: Building2,
+              title: "Brokerage",
+              lines: ["Royal LePage", "Oakbank, Manitoba"],
+              href: undefined,
             },
           ].map((block, idx) => {
             const Icon = block.icon;

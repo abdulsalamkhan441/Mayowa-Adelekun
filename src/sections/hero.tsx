@@ -1,337 +1,189 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
-import {
-  motion,
-  AnimatePresence,
-  useScroll,
-  useTransform,
-  useMotionValue,
-  useSpring,
-  useInView,
-  useReducedMotion,
-  animate,
-} from "framer-motion";
-import { ArrowRight, Menu, X } from "lucide-react";
+import React, { useEffect, useState } from "react";
+import Image from "next/image";
+import { motion } from "framer-motion";
+import { ArrowRight } from "lucide-react";
+import Navbar from "./navbar";
 
-/* ------------------------------------------------------------------ */
-/*  Confluence mark — two lines meeting into one, next to the logo.   */
-/*  A quiet nod to The Forks (where the Red & Assiniboine meet),      */
-/*  and the same idea the headline below is built around — this mark */
-/*  isn't decoration, it's the thesis in miniature.                  */
-/* ------------------------------------------------------------------ */
-function ConfluenceMark() {
-  return (
-    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" className="shrink-0">
-      <motion.path
-        d="M2 3 L9 9 L9 16"
-        stroke="var(--sage)"
-        strokeWidth="1.4"
-        strokeLinecap="round"
-        initial={{ pathLength: 0 }}
-        animate={{ pathLength: 1 }}
-        transition={{ duration: 0.9, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
-      />
-      <motion.path
-        d="M16 3 L9 9"
-        stroke="var(--sage)"
-        strokeWidth="1.4"
-        strokeLinecap="round"
-        initial={{ pathLength: 0 }}
-        animate={{ pathLength: 1 }}
-        transition={{ duration: 0.9, delay: 0.5, ease: [0.16, 1, 0.3, 1] }}
-      />
-    </svg>
-  );
-}
+// --- Framer Motion Stagger Variants ---
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.15,
+      delayChildren: 0.3,
+    },
+  },
+};
 
-/* ------------------------------------------------------------------ */
-/*  Stat with a thin rule that draws in, then counts up               */
-/* ------------------------------------------------------------------ */
-function ListingStat({
-  value,
-  suffix,
-  label,
-  delay = 0,
-}: {
-  value: number;
-  suffix?: string;
-  label: string;
-  delay?: number;
-}) {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-80px" });
-  const [display, setDisplay] = useState(0);
+const itemVariants = {
+  hidden: { opacity: 0, y: 26 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] as const },
+  },
+};
+
+const stripVariants = {
+  hidden: { opacity: 0, y: 20 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.7, delay: 0.7, ease: [0.22, 1, 0.36, 1] as const },
+  },
+};
+
+// --- Header wrapper: fixed in place, solidifies on scroll ---
+function ScrollAwareHeader() {
+  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    if (!isInView) return;
-    const controls = animate(0, value, {
-      duration: 1.3,
-      delay,
-      ease: [0.16, 1, 0.3, 1],
-      onUpdate: (v) => setDisplay(Math.floor(v)),
-    });
-    return () => controls.stop();
-  }, [isInView, value, delay]);
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
-    <div ref={ref} className="relative pt-4">
-      <motion.div
-        className="absolute top-0 left-0 h-px bg-sage/60 origin-left"
-        initial={{ scaleX: 0 }}
-        animate={isInView ? { scaleX: 1 } : {}}
-        transition={{ duration: 0.8, delay, ease: "easeOut" }}
-        style={{ width: "100%" }}
-      />
-      <div className="font-heading text-3xl sm:text-4xl font-light tracking-tight text-warm-ivory mb-1 tabular-nums">
-        {display}
-        {suffix}
-      </div>
-      <div className="text-[11px] font-mono uppercase tracking-[0.14em] text-forest-mist-light">
-        {label}
-      </div>
+    <div
+      className={`fixed top-0 inset-x-0 z-50 transition-colors duration-300 ${
+        scrolled
+          ? "bg-deep-forest/90 backdrop-blur-md shadow-[0_1px_0_0_rgba(245,240,230,0.08)]"
+          : "bg-transparent"
+      }`}
+    >
+      <Navbar />
     </div>
   );
 }
 
-export default function HeroSection() {
-  const prefersReducedMotion = useReducedMotion();
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [sweepVisible, setSweepVisible] = useState(true);
-
-  const { scrollY } = useScroll();
-  // Fixed: previously read via .get() inside a plain style object, which
-  // only evaluates once at first render and never updates on scroll.
-  // Motion values passed straight into a motion component's `style` prop
-  // stay reactive, so the nav actually darkens as you scroll now.
-  const navBackground = useTransform(
-    scrollY,
-    [0, 80],
-    ["rgba(23, 29, 28, 0.55)", "rgba(23, 29, 28, 0.92)"]
-  );
-
-  const mvX = useMotionValue(0);
-  const mvY = useMotionValue(0);
-  const springX = useSpring(mvX, { stiffness: 60, damping: 20 });
-  const springY = useSpring(mvY, { stiffness: 60, damping: 20 });
-  const imgX = useTransform(springX, [-0.5, 0.5], [-10, 10]);
-  const imgY = useTransform(springY, [-0.5, 0.5], [-8, 8]);
-
-  useEffect(() => {
-    if (prefersReducedMotion) return;
-    const handleMove = (e: PointerEvent) => {
-      mvX.set(e.clientX / window.innerWidth - 0.5);
-      mvY.set(e.clientY / window.innerHeight - 0.5);
-    };
-    window.addEventListener("pointermove", handleMove);
-    return () => window.removeEventListener("pointermove", handleMove);
-  }, [mvX, mvY, prefersReducedMotion]);
-
-  useEffect(() => {
-    const t = setTimeout(() => setSweepVisible(false), 1400);
-    return () => clearTimeout(t);
-  }, []);
-
-  const navItems = ["Home Search", "First-Time Buyers", "About", "Contact"];
-
+export default function KimHarmatiukHero() {
   return (
-    <div className="relative min-h-screen w-full bg-deep-forest text-warm-ivory flex flex-col justify-between overflow-hidden font-body selection:bg-terracotta selection:text-warm-ivory">
-      {/* ---------------------------------------------------------- */}
-      {/* Background photo + a single soft light sweep on load, then */}
-      {/* a plain gradient vignette — no looping shimmer afterward.  */}
-      {/* ---------------------------------------------------------- */}
+    <div className="relative min-h-screen w-full flex flex-col overflow-hidden bg-deep-forest text-warm-ivory font-sans antialiased">
+      {/* BACKGROUND IMAGE with overlay */}
       <div className="absolute inset-0 z-0">
-        <motion.img
-          src="/2.jpg"
-          alt="Modern home for sale at dusk"
-          className="w-full h-full object-cover object-center filter brightness-[0.74] contrast-[1.05] scale-105"
-          style={prefersReducedMotion ? {} : { x: imgX, y: imgY }}
-          initial={{ scale: 1.12, opacity: 0 }}
-          animate={{ scale: 1.05, opacity: 1 }}
-          transition={{ duration: 1.6, ease: [0.16, 1, 0.3, 1] }}
+        <Image
+          src="/home.png"
+          alt="Manitoba home at dusk"
+          fill
+          priority
+          className="object-cover object-center"
         />
-
-        <AnimatePresence>
-          {sweepVisible && !prefersReducedMotion && (
-            <motion.div
-              className="absolute inset-0 light-sweep"
-              initial={{ x: "-120%" }}
-              animate={{ x: "120%" }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 1.3, ease: "easeInOut" }}
-            />
-          )}
-        </AnimatePresence>
-
-        <div className="absolute inset-0 bg-gradient-to-b from-deep-forest/50 via-transparent to-deep-forest" />
-        <div className="absolute inset-0 bg-gradient-to-r from-deep-forest/60 via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-deep-forest/80 via-deep-forest/20 to-transparent" />
       </div>
 
-      {/* ---------------------------------------------------------- */}
-      {/* Navigation bar — frosted glass, darkens on scroll           */}
-      {/* ---------------------------------------------------------- */}
-      <motion.nav
-        className="sticky top-0 z-40 w-full border-b border-warm-ivory/5 backdrop-blur-md"
-        style={{ backgroundColor: navBackground }}
-      >
-        <div className="max-w-7xl mx-auto px-6 lg:px-12 h-20 flex items-center justify-between">
-          <motion.a
-            href="#"
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6 }}
-            className="flex items-center gap-2.5 text-lg font-medium text-warm-ivory hover:opacity-75 transition-opacity"
-          >
-            <ConfluenceMark />
-            <span>Mayowa Adelekun</span>
-          </motion.a>
+      {/* FIXED HEADER */}
+      <ScrollAwareHeader />
 
+      {/* HERO CONTENT */}
+      <main className="relative z-10 grow flex flex-col justify-end pt-28 pb-12 sm:pb-16">
+        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-12 w-full">
           <motion.div
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="hidden md:flex items-center gap-8 text-sm text-forest-mist-light"
+            variants={containerVariants}
+            initial="hidden"
+            animate="visible"
+            className="max-w-3xl space-y-5 sm:space-y-6"
           >
-            {navItems.map((item) => (
-              <a key={item} href="#" className="hover:text-warm-ivory transition-colors">
-                {item}
+            <motion.div
+              variants={itemVariants}
+              className="inline-flex items-center gap-2 text-sage-light text-sm sm:text-base font-medium"
+            >
+              <span className="h-px w-8 bg-terracotta" />
+              17+ years of sales &amp; customer service experience
+            </motion.div>
+
+            <motion.h1
+              variants={itemVariants}
+              className="text-4xl sm:text-6xl lg:text-7xl font-heading font-normal tracking-tight leading-[1.05] text-warm-ivory-light"
+            >
+              Real estate guidance,
+              <br />
+              built on local roots.
+            </motion.h1>
+
+            <motion.p
+              variants={itemVariants}
+              className="text-sm sm:text-base lg:text-lg text-forest-mist-light max-w-md sm:max-w-lg leading-relaxed"
+            >
+              Kim Harmatiuk is a REALTOR&reg; with Royal LePage, based in
+              Oakbank, Manitoba. With a background in residential
+              construction and deep familiarity with Winnipeg and rural
+              Manitoba, she brings honest, friendly, and reliable guidance to
+              every home purchase and sale.
+            </motion.p>
+
+            <motion.div
+              variants={itemVariants}
+              className="flex flex-wrap items-center gap-5 pt-2"
+            >
+              <a
+                href="/contact"
+                className="
+                  flex items-center justify-center font-medium rounded-full
+                  px-8 py-3 text-base sm:px-10 sm:py-3.5 sm:text-lg
+                  bg-terracotta text-warm-ivory-light shadow-lg shadow-black/20
+                  transition-all duration-300 ease-out
+                  hover:bg-terracotta-hover hover:-translate-y-0.5
+                  active:translate-y-0 active:scale-[0.98]
+                "
+              >
+                Let&apos;s talk
               </a>
-            ))}
+              <a
+                href="/properties"
+                className="group text-warm-ivory-light font-medium px-2 py-3 text-sm sm:text-base transition-all flex items-center gap-2"
+              >
+                <span className="underline decoration-sage/50 underline-offset-4 group-hover:decoration-warm-ivory">
+                  View properties
+                </span>
+                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+              </a>
+            </motion.div>
           </motion.div>
 
-          <motion.a
-            href="#contact"
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="hidden md:inline-block px-5 py-2.5 bg-terracotta hover:bg-terracotta-hover text-warm-ivory text-sm font-medium rounded-brand transition-colors"
+          {/* HIGHLIGHT STRIP — verified facts only, no invented stats or testimonials */}
+          <motion.div
+            variants={stripVariants}
+            initial="hidden"
+            animate="visible"
+            className="
+              mt-10 sm:mt-14 pt-6 sm:pt-8
+              border-t border-warm-ivory/15
+              flex flex-col sm:flex-row sm:items-center gap-6 sm:gap-10
+            "
           >
-            Talk to a Realtor
-          </motion.a>
-
-          <button
-            onClick={() => setMenuOpen(!menuOpen)}
-            className="md:hidden p-2 text-warm-ivory focus:outline-none focus-visible:ring-2 focus-visible:ring-sage rounded-md"
-            aria-label="Toggle menu"
-            aria-expanded={menuOpen}
-          >
-            {menuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-          </button>
-        </div>
-
-        <AnimatePresence>
-          {menuOpen && (
-            <motion.div
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: "auto" }}
-              exit={{ opacity: 0, height: 0 }}
-              className="md:hidden bg-deep-forest/95 backdrop-blur border-t border-warm-ivory/5"
-            >
-              <div className="px-6 py-4 flex flex-col gap-4">
-                {navItems.map((item) => (
-                  <a
-                    key={item}
-                    href="#"
-                    className="text-forest-mist-light hover:text-warm-ivory transition-colors text-sm"
-                    onClick={() => setMenuOpen(false)}
-                  >
-                    {item}
-                  </a>
-                ))}
-                <a
-                  href="#contact"
-                  className="mt-2 px-5 py-2.5 bg-terracotta text-warm-ivory text-sm font-medium rounded-brand text-center"
-                  onClick={() => setMenuOpen(false)}
-                >
-                  Talk to a Realtor
-                </a>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </motion.nav>
-
-      {/* ---------------------------------------------------------- */}
-      {/* Hero Content                                                */}
-      {/* ---------------------------------------------------------- */}
-      <div className="relative flex-1 flex items-center justify-center px-6 lg:px-12">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          className="max-w-3xl text-center"
-        >
-          <span className="inline-flex items-center gap-2 border border-warm-ivory/20 text-forest-mist-light px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-[0.14em] uppercase mb-6">
-            <span className="w-1.5 h-1.5 rounded-full bg-sage" />
-            Sales Representative &middot; Winnipeg, MB
-          </span>
-
-          <h1 className="font-heading text-5xl sm:text-6xl lg:text-7xl font-light tracking-tight text-warm-ivory mb-6 leading-[1.1]">
-            Your first home,
-            <br />
-            <span className="text-sage">starts here.</span>
-          </h1>
-
-          <p className="text-lg sm:text-xl text-forest-mist-light mb-8 max-w-2xl mx-auto leading-relaxed">
-            Clear, approachable guidance for first-time buyers exploring
-            Winnipeg homes, neighbourhoods, and the steps that lead to
-            confident homeownership.
-          </p>
-
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <motion.a
-              href="#properties"
-              whileHover={{ scale: 1.03 }}
-              whileTap={{ scale: 0.97 }}
-              className="px-8 py-4 bg-terracotta hover:bg-terracotta-hover text-warm-ivory font-medium rounded-brand transition-colors flex items-center gap-2"
-            >
-              View Current Listings
-              <ArrowRight className="w-4 h-4" />
-            </motion.a>
-            <motion.a
-              href="#contact"
-              whileHover={{ scale: 1.03 }}
-              whileTap={{ scale: 0.97 }}
-              className="px-8 py-4 border border-warm-ivory/25 text-warm-ivory hover:border-warm-ivory/50 font-medium rounded-brand transition-colors"
-            >
-              Talk to a Realtor
-            </motion.a>
-          </div>
-        </motion.div>
-      </div>
-
-      {/* ---------------------------------------------------------- */}
-      {/* Footer Stats                                                */}
-      {/* ---------------------------------------------------------- */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.7, delay: 0.5 }}
-        className="relative w-full border-t border-warm-ivory/5 bg-deep-forest/60 backdrop-blur-sm py-12"
-      >
-        <div className="max-w-7xl mx-auto px-6 lg:px-12">
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-12 sm:gap-8">
-            <ListingStat value={1} suffix="" label="Year Experience" delay={0} />
-            <ListingStat value={1} suffix="" label="Primary Focus: Buyers" delay={0.1} />
-            <ListingStat value={1} suffix="" label="Language: English" delay={0.1} />
-            <div className="relative pt-4">
-              <motion.div
-                className="absolute top-0 left-0 h-px bg-sage/60 origin-left"
-                initial={{ scaleX: 0 }}
-                animate={{ scaleX: 1 }}
-                transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
-                style={{ width: "100%" }}
-              />
-              <div className="font-heading text-3xl sm:text-4xl font-light tracking-tight text-warm-ivory mb-1">
-                Local
-              </div>
-              <div className="text-[11px] font-mono uppercase tracking-[0.14em] text-forest-mist-light">
-                RE/MAX One Group
-              </div>
+            <div className="flex items-end gap-2 shrink-0">
+              <span className="text-3xl sm:text-4xl font-heading font-normal text-warm-ivory-light">
+                17+
+              </span>
+              <span className="text-sm sm:text-base text-forest-mist-light pb-1">
+                years experience
+              </span>
             </div>
-          </div>
+
+            <span className="hidden sm:block self-stretch w-px bg-warm-ivory/15" />
+
+            <div className="text-sm sm:text-base text-forest-mist-light">
+              <span className="text-warm-ivory-light font-medium">
+                Royal LePage
+              </span>{" "}
+              &middot; Oakbank, Manitoba
+            </div>
+
+            <span className="hidden sm:block self-stretch w-px bg-warm-ivory/15" />
+
+            <div className="text-sm sm:text-base text-forest-mist-light">
+              Serving{" "}
+              <span className="text-warm-ivory-light font-medium">
+                Winnipeg &amp; rural Manitoba
+              </span>
+            </div>
+          </motion.div>
         </div>
-      </motion.div>
+      </main>
     </div>
   );
 }

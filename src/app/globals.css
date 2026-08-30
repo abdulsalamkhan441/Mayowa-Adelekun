@@ -1,32 +1,32 @@
 @import "tailwindcss";
 
 :root {
-  /* Core Brand Tokens */
-  --deep-forest: #11171C;             /* Charcoal (High contrast elements) */
-  --warm-ivory: #F7F5F0;              /* Warm White (Main background) */
-  --forest-mist: #172A3A;             /* Deep Navy (Authority / Dark sections) */
-  --sage: #66727D;                    /* Soft Slate (Supporting text / borders) */
-  --terracotta: #52758A;              /* Muted Blue (Primary accent & personality) */
-  --stone: #C8B99A;                   /* Warm Sand (Subtle accent details) */
+  /* Core Brand Tokens (Warm Rural Professional) */
+  --deep-forest: #18201D;             /* Charcoal (High contrast elements) */
+  --warm-ivory: #F5F0E6;              /* Warm Cream (Main background) */
+  --forest-mist: #263A32;             /* Deep Forest (Authority / Dark sections) */
+  --sage: #8B978B;                    /* Sage (Supporting text / borders) */
+  --terracotta: #B87560;              /* Muted Terracotta (Primary accent & personality) */
+  --stone: #D8D3C8;                   /* Stone (Subtle accent details) */
 
   /* Functional Tints & Variants (Optimized for Dark & Light UI Contrast) */
-  --deep-forest-hover: #1e262e;       /* Surface tint for dark cards */
-  --deep-forest-muted: rgba(247, 245, 240, 0.12); /* Subtle light border on dark UI */
+  --deep-forest-hover: #222C28;       /* Surface tint for dark cards */
+  --deep-forest-muted: rgba(245, 240, 230, 0.12); /* Subtle light border on dark UI */
 
-  --warm-ivory-light: #ffffff;        /* Pure white for elevated inner cards */
-  --warm-ivory-dark: #ebe7de;         /* Soft ivory for hovered card containers */
+  --warm-ivory-light: #FAF7F0;        /* Pure cream for elevated inner cards */
+  --warm-ivory-dark: #EAE3D7;         /* Soft cream for hovered card containers */
 
-  --forest-mist-light: #B8C4CE;       /* Softened light blue-gray for body text on dark surfaces */
-  --forest-mist-subtle: rgba(82, 117, 138, 0.15); /* Light blue badge fill */
+  --forest-mist-light: #A5B2A9;       /* Softened green-gray for body text on dark surfaces */
+  --forest-mist-subtle: rgba(184, 117, 96, 0.15); /* Terracotta badge fill */
 
-  --sage-light: #D5DCDF;              /* Soft slate tint for subtle dividers */
-  --sage-subtle: rgba(102, 114, 125, 0.12); /* Subtle active pill backgrounds */
+  --sage-light: #A8B3A8;              /* Soft sage tint for subtle dividers */
+  --sage-subtle: rgba(139, 151, 139, 0.12); /* Subtle active pill backgrounds */
 
-  --terracotta-hover: #436173;        /* Slightly darker blue for button hovers */
-  --terracotta-subtle: rgba(82, 117, 138, 0.12); /* Soft accent container tint */
+  --terracotta-hover: #9E5E4C;        /* Darker terracotta for button hovers */
+  --terracotta-subtle: rgba(184, 117, 96, 0.12); /* Soft accent container tint */
 
-  --stone-light: #e6dfd1;             /* Light sand background tint */
-  --stone-dark: #A89878;              /* Contrast sand divider/border */
+  --stone-light: #E2DDD3;             /* Light stone background tint */
+  --stone-dark: #C4BEB2;              /* Contrast stone divider/border */
 }
 
 /*
@@ -120,8 +120,8 @@
     background: linear-gradient(
       90deg,
       transparent 0%,
-      rgba(247, 245, 240, 0.15) 20%,
-      rgba(247, 245, 240, 0.35) 50%,
+      rgba(245, 240, 230, 0.15) 20%,
+      rgba(245, 240, 230, 0.35) 50%,
       transparent 100%
     );
     pointer-events: none;
@@ -132,7 +132,7 @@
   from { transform: scaleX(0); }
   to { transform: scaleX(1); }
 }
- 
+
 .animate-progress-fill {
   animation: progress-fill 7s linear forwards;
 }

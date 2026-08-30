@@ -22,35 +22,34 @@ const footerNavigation: FooterColumn[] = [
     links: [
       { label: "Featured Listings", href: "#properties" },
       { label: "Winnipeg Homes", href: "#properties" },
-      { label: "Starter Homes", href: "#properties" },
+      { label: "Rural & Acreage", href: "#properties" },
       { label: "Condos & Townhomes", href: "#properties" },
-      { label: "Current Opportunities", href: "#properties" },
     ],
   },
   {
     title: "Services",
     links: [
       { label: "Buying a Home", href: "#contact" },
-      { label: "First-Time Buyer Guidance", href: "#contact" },
+      { label: "Selling a Home", href: "#contact" },
       { label: "Home Search Support", href: "#contact" },
       { label: "Neighbourhood Questions", href: "#contact" },
     ],
   },
   {
-    title: "About Your Realtor",
+    title: "About Kim",
     links: [
-      { label: "About the Service", href: "#about" },
+      { label: "About Kim", href: "#about" },
+      { label: "Her Approach", href: "#approach" },
       { label: "Why Work Together", href: "#about" },
-      { label: "Buyer Perspectives", href: "#testimonials" },
-      { label: "Winnipeg Real Estate", href: "#about" },
+      { label: "Winnipeg & Rural Manitoba", href: "#about" },
     ],
   },
   {
-    title: "Legal & Office",
+    title: "Get in Touch",
     links: [
-      { label: "RE/MAX One Group", href: "https://realhomeinvestments.com", external: true },
-      { label: "License #: RW-2511185", href: "#contact" },
-      { label: "Office Information", href: "#contact" },
+      { label: "Email Kim", href: "mailto:kimharmatiuk@royallepage.ca" },
+      { label: "Call: 204-997-3050", href: "tel:12049973050" },
+      { label: "Call: 204-444-4658", href: "tel:12044444658" },
     ],
   },
 ];
@@ -91,7 +90,7 @@ export default function Footer() {
           className="w-full select-none pointer-events-none flex justify-center"
         >
           <h1 className="font-heading text-[15vw] sm:text-[13vw] lg:text-[14vw] leading-none tracking-tighter text-transparent bg-clip-text bg-gradient-to-b from-warm-ivory/20 via-warm-ivory/10 to-transparent text-center font-normal uppercase whitespace-nowrap">
-            Mayowa
+            Harmatiuk
           </h1>
         </motion.div>
 
@@ -106,9 +105,9 @@ export default function Footer() {
           {/* Left Column: Office Info & Status Badge */}
           <motion.div variants={columnVariants} className="lg:col-span-4 space-y-6">
             <div className="space-y-1 font-body text-xs sm:text-sm text-forest-mist-light">
-              <p className="font-semibold text-warm-ivory">Sales Representative</p>
-              <p>RE/MAX One Group, Winnipeg</p>
-              <p>Serving first-time buyers across Winnipeg</p>
+              <p className="font-semibold text-warm-ivory">REALTOR&reg;</p>
+              <p>Royal LePage &middot; Oakbank, Manitoba</p>
+              <p>Serving Winnipeg &amp; rural Manitoba</p>
             </div>
 
             <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-warm-ivory/[0.05] border border-warm-ivory/10 text-xs text-warm-ivory font-medium">
@@ -116,24 +115,24 @@ export default function Footer() {
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-sage opacity-75" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-sage" />
               </span>
-                Helping First-Time Buyers
+              Serving Winnipeg &amp; Rural Manitoba
             </div>
 
             <div className="pt-2 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-medium text-sage-light">
               <a
-                href="tel:12049902732"
+                href="tel:12049973050"
                 className={`hover:text-warm-ivory transition-colors ${linkFocusClasses}`}
               >
-                Mobile: (204) 990-2732
+                Phone: 204-997-3050
               </a>
               <span className="text-warm-ivory/20" aria-hidden="true">
                 &bull;
               </span>
               <a
-                href="https://realhomeinvestments.com"
+                href="mailto:kimharmatiuk@royallepage.ca"
                 className={`hover:text-warm-ivory transition-colors ${linkFocusClasses}`}
               >
-                realhomeinvestments.com
+                kimharmatiuk@royallepage.ca
               </a>
             </div>
           </motion.div>
@@ -174,8 +173,8 @@ export default function Footer() {
           className="pt-8 border-t border-warm-ivory/10 flex flex-col sm:flex-row items-center justify-between gap-6 font-body text-xs text-forest-mist-light"
         >
           <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-center sm:text-left">
-            <p>© {new Date().getFullYear()} Winnipeg Realtor. All rights reserved.</p>
-            <p>RE/MAX One Group &middot; License #: RW-2511185</p>
+            <p>© {new Date().getFullYear()} Kim Harmatiuk. All rights reserved.</p>
+            <p>Royal LePage &middot; Oakbank, Manitoba</p>
           </div>
 
           <motion.button

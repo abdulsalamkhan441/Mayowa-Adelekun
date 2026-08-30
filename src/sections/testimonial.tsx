@@ -1,247 +1,302 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
-import { Star, ArrowUpRight } from "lucide-react";
+import React from "react";
+import { motion } from "framer-motion";
+import { MapPin, Hammer, Handshake, MessageCircle, Users, Quote } from "lucide-react";
 
-interface Testimonial {
-  id: string;
-  name: string;
-  role: string;
-  quote: string;
-  subtext: string;
-  rating: number;
-  image: string;
-  location: string;
-}
-
-const testimonials: Testimonial[] = [
-  {
-    id: "1",
-    name: "First-Time Buyer Feedback",
-    role: "Winnipeg homebuyer testimonial placeholder",
-    quote:
-      "Your first-home experience could be featured here.",
-    subtext:
-      "This space is reserved for verified feedback from a Winnipeg first-time buyer.",
-    rating: 5,
-    image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=600&auto=format&fit=crop",
-    location: "Winnipeg",
+// --- Framer Motion Stagger Settings ---
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.08,
+      delayChildren: 0.1,
+    },
   },
-  {
-    id: "2",
-    name: "Buyer Guidance Feedback",
-    role: "Winnipeg buyer testimonial placeholder",
-    quote:
-      "A verified client perspective will be added here.",
-    subtext:
-      "Until client feedback is available, this placeholder keeps the focus on clear, approachable service.",
-    rating: 5,
-    image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=600&auto=format&fit=crop",
-    location: "Winnipeg",
+};
+
+const cardVariants = {
+  hidden: { opacity: 0, scale: 0.95, y: 20 },
+  visible: {
+    opacity: 1,
+    scale: 1,
+    y: 0,
+    transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] as const },
   },
-  {
-    id: "3",
-    name: "First Purchase Feedback",
-    role: "Winnipeg first-time buyer testimonial placeholder",
-    quote:
-      "Client feedback about a first purchase will appear here.",
-    subtext:
-      "The goal is simple: make each step easier to understand, from the first showing to possession.",
-    rating: 5,
-    image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=600&auto=format&fit=crop",
-    location: "Winnipeg",
-  },
-];
+};
 
-const EASE = [0.16, 1, 0.3, 1] as const;
-const AUTOPLAY_MS = 7000;
-
-export default function TestimonialsSection() {
-  const prefersReducedMotion = useReducedMotion();
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [isAutoplayPaused, setIsAutoplayPaused] = useState(false);
-
-  // Auto-rotate, but respect reduced-motion preference entirely — some
-  // people find auto-advancing content actively disorienting, not just
-  // aesthetically unwanted.
-  useEffect(() => {
-    if (isAutoplayPaused || prefersReducedMotion) return;
-    const interval = setInterval(() => {
-      setActiveIndex((prev) => (prev + 1) % testimonials.length);
-    }, AUTOPLAY_MS);
-    return () => clearInterval(interval);
-  }, [isAutoplayPaused, prefersReducedMotion]);
-
-  const activeTestimonial = testimonials[activeIndex];
-  const pause = () => setIsAutoplayPaused(true);
-  const resume = () => setIsAutoplayPaused(false);
-
+export default function ApproachGrid() {
   return (
     <section
-      id="testimonials"
-      className="w-full bg-deep-forest text-warm-ivory py-8 lg:py-10 px-6 lg:px-12 border-warm-ivory/10 relative isolate overflow-visible"
+      id="approach"
+      className="w-full bg-deep-forest text-warm-ivory py-20 sm:py-24 lg:py-28 px-6 sm:px-10 lg:px-16 font-sans relative overflow-hidden"
     >
-      {/* Ambient atmosphere, consistent with the other dark sections */}
-      <div className="absolute top-0 left-1/3 w-96 h-96 bg-sage/10 rounded-full blur-3xl pointer-events-none z-0" />
-      <div className="absolute bottom-1/4 right-0 w-80 h-80 bg-terracotta/10 rounded-full blur-3xl pointer-events-none z-0" />
+      {/* Ambient glowing accent */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -top-32 -left-32 w-96 h-96 rounded-full bg-terracotta/15 blur-3xl animate-glow-drift-a"
+      />
 
-      <div className="max-w-7xl mx-auto flex flex-col items-center relative z-10">
-        {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7, ease: EASE }}
-          className="text-center max-w-2xl space-y-3 mb-16"
-        >
-          <div className="inline-flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-terracotta" />
-            <span className="text-xs font-semibold uppercase tracking-widest text-forest-mist-light">
-              What Clients Say
-            </span>
-          </div>
-          <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl tracking-tight text-warm-ivory">
-            First-Time Buyer Perspectives
+      <div className="relative max-w-[1400px] mx-auto space-y-12 sm:space-y-16">
+
+        {/* Section Title */}
+        <div className="text-center space-y-3">
+          <span className="block text-xs sm:text-sm font-semibold tracking-[0.2em] uppercase text-terracotta">
+            HER APPROACH
+          </span>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-heading font-normal tracking-tight text-warm-ivory">
+            Experience, local roots, and trust
           </h2>
-          <p className="font-body text-sm sm:text-base text-forest-mist-light font-normal leading-relaxed">
-            Verified client feedback will be added here as this Winnipeg
-            real estate practice grows.
-          </p>
-        </motion.div>
-
-        {/* Interactive Testimonial Box */}
-        <div
-          className="w-full max-w-5xl grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
-          onMouseEnter={pause}
-          onMouseLeave={resume}
-        >
-          {/* Left Column: Avatar stack, threaded by a connecting line —
-              the same "path" language as the section above this one,
-              here representing a line of people rather than steps. */}
-          <div
-            role="tablist"
-            aria-label="Choose a testimonial"
-            className="lg:col-span-3 relative flex lg:flex-col justify-center gap-4 sm:gap-6"
-          >
-            <div className="hidden lg:block absolute left-1/2 top-4 bottom-4 w-px bg-gradient-to-b from-sage/40 via-warm-ivory/10 to-terracotta/40 -translate-x-1/2 -z-10" />
-
-            {testimonials.map((item, index) => {
-              const isActive = index === activeIndex;
-              return (
-                <button
-                  key={item.id}
-                  role="tab"
-                  aria-selected={isActive}
-                  aria-label={`View testimonial from ${item.name}`}
-                  onClick={() => setActiveIndex(index)}
-                  onFocus={pause}
-                  onBlur={resume}
-                  className="group relative focus:outline-none focus-visible:ring-2 focus-visible:ring-sage rounded-brand"
-                >
-                  <motion.div
-                    animate={{ scale: isActive ? 1.05 : 0.98 }}
-                    transition={{ duration: 0.3, ease: EASE }}
-                    className={`relative w-24 h-28 sm:w-28 sm:h-32 lg:w-full lg:h-36 rounded-brand overflow-hidden transition-all duration-300 border-2 bg-deep-forest-hover ${
-                      isActive
-                        ? "border-terracotta shadow-md shadow-black/30"
-                        : "border-warm-ivory/10 opacity-60 hover:opacity-90 grayscale hover:grayscale-0"
-                    }`}
-                  >
-                    <img
-                      src={item.image}
-                      alt={item.name}
-                      className="w-full h-full object-cover object-center"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-deep-forest/50 via-transparent to-transparent" />
-                  </motion.div>
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Right Column: Active Testimonial Content Card */}
-          <div className="lg:col-span-9 relative bg-deep-forest-hover border border-warm-ivory/10 rounded-brand p-8 sm:p-12 shadow-lg shadow-black/20 overflow-hidden min-h-[380px] flex flex-col justify-between">
-            <div className="absolute top-4 right-6 font-heading text-[160px] leading-none text-warm-ivory/[0.04] select-none pointer-events-none">
-              &ldquo;
-            </div>
-
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={activeTestimonial.id}
-                initial={{ opacity: 0, x: prefersReducedMotion ? 0 : 20 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: prefersReducedMotion ? 0 : -20 }}
-                transition={{ duration: 0.5, ease: EASE }}
-                aria-live="polite"
-                className="relative z-10 flex flex-col justify-between h-full space-y-8"
-              >
-                <div className="space-y-4">
-                  <h3 className="font-heading text-2xl sm:text-3xl text-warm-ivory leading-snug max-w-2xl">
-                    &ldquo;{activeTestimonial.quote}&rdquo;
-                  </h3>
-                  <p className="font-body text-sm sm:text-base text-forest-mist-light font-normal leading-relaxed max-w-xl">
-                    {activeTestimonial.subtext}
-                  </p>
-                </div>
-
-                <div className="pt-6 border-t border-warm-ivory/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                  <div>
-                    <h4 className="font-heading text-lg font-normal text-warm-ivory">
-                      {activeTestimonial.name}
-                    </h4>
-                    <p className="font-body text-xs text-forest-mist-light">
-                      {activeTestimonial.role}
-                    </p>
-                  </div>
-
-                  <div className="flex items-center gap-1 text-terracotta">
-                    {Array.from({ length: activeTestimonial.rating }).map((_, i) => (
-                      <Star key={i} className="w-4 h-4 fill-terracotta stroke-none" />
-                    ))}
-                  </div>
-                </div>
-              </motion.div>
-            </AnimatePresence>
-
-            {/* Autoplay progress — shows time until the next testimonial,
-                genuinely pauses (not just visually) on hover/focus via
-                CSS animation-play-state, and restarts cleanly on manual
-                selection because the key changes. */}
-            {!prefersReducedMotion && (
-              <div className="absolute bottom-0 left-0 right-0 h-[3px] bg-warm-ivory/5">
-                <div
-                  key={activeIndex}
-                  className={`h-full bg-gradient-to-r from-sage to-terracotta origin-left animate-progress-fill ${
-                    isAutoplayPaused ? "[animation-play-state:paused]" : ""
-                  }`}
-                />
-              </div>
-            )}
-          </div>
         </div>
 
-        {/* Bottom CTA Block */}
+        {/* --- BENTO MASONRY GRID --- */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7, delay: 0.2, ease: EASE }}
-          className="mt-16 text-center space-y-4"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-start"
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-50px" }}
         >
-          <p className="font-heading text-sm text-forest-mist-light">
-            Ready to start your Winnipeg real estate journey?
-          </p>
-          <motion.a
-            href="#contact"
-            whileHover={prefersReducedMotion ? undefined : { y: -2 }}
-            whileTap={{ scale: 0.97 }}
-            className="inline-flex items-center gap-2 bg-terracotta hover:bg-terracotta-hover text-warm-ivory font-medium px-8 py-3.5 rounded-brand transition-colors duration-300 shadow-md hover:shadow-lg"
-          >
-            Schedule a Call
-            <ArrowUpRight className="w-4 h-4" />
-          </motion.a>
+          {/* ========================================== */}
+          {/* COLUMN 1 */}
+          {/* ========================================== */}
+          <div className="space-y-6">
+
+            {/* Card 1: Local pricing knowledge */}
+            <motion.div
+              variants={cardVariants}
+              whileHover={{ y: -4 }}
+              className="bg-deep-forest p-6 rounded-brand shadow-xl relative border border-deep-forest-muted"
+            >
+              <div className="flex items-start justify-between gap-4">
+                <MapPin className="w-8 h-8 text-terracotta shrink-0" />
+              </div>
+              <h3 className="text-base font-heading font-normal text-warm-ivory mt-4">
+                Local Pricing Knowledge
+              </h3>
+              <p className="text-xs sm:text-sm text-forest-mist-light leading-relaxed mt-2">
+                A genuine familiarity with both Winnipeg and rural Manitoba
+                helps buyers and sellers price and negotiate with confidence.
+              </p>
+              <div className="mt-4 pt-3 border-t border-deep-forest-muted">
+                <p className="text-[10px] font-semibold tracking-wider uppercase text-forest-mist-light">
+                  Winnipeg &amp; Rural Manitoba
+                </p>
+              </div>
+            </motion.div>
+
+            {/* Card 2: Residential construction background */}
+            <motion.div
+              variants={cardVariants}
+              whileHover={{ y: -4 }}
+              className="bg-deep-forest p-6 rounded-brand shadow-xl space-y-4 border border-deep-forest-muted"
+            >
+              <p className="text-xs sm:text-sm text-forest-mist-light leading-relaxed">
+                A background in residential construction brings practical,
+                hands-on insight into a home&rsquo;s structure, quality, and
+                condition &mdash; valuable perspective for any buyer or
+                seller.
+              </p>
+              <div className="flex items-center gap-3 pt-2">
+                <div className="w-12 h-12 rounded-full bg-terracotta/15 flex items-center justify-center border-2 border-terracotta/40">
+                  <Hammer className="w-5 h-5 text-terracotta" />
+                </div>
+                <div>
+                  <p className="text-xs font-bold text-warm-ivory">
+                    Construction Background
+                  </p>
+                  <p className="text-[10px] text-forest-mist-light">
+                    Residential building process
+                  </p>
+                </div>
+              </div>
+            </motion.div>
+
+          </div>
+
+          {/* ========================================== */}
+          {/* COLUMN 2 */}
+          {/* ========================================== */}
+          <div className="space-y-6">
+
+            {/* Card 3: Negotiation */}
+            <motion.div
+              variants={cardVariants}
+              whileHover={{ y: -4 }}
+              className="bg-deep-forest p-6 rounded-brand shadow-xl relative pt-10 border border-deep-forest-muted"
+            >
+              <div className="absolute -top-7 left-1/2 -translate-x-1/2">
+                <div className="w-16 h-16 rounded-full bg-forest-mist flex items-center justify-center border-4 border-forest-mist shadow-lg">
+                  <Handshake className="w-7 h-7 text-terracotta" />
+                </div>
+              </div>
+
+              <div className="text-center space-y-2">
+                <h3 className="text-base font-heading font-normal text-warm-ivory">
+                  Skilled, Straightforward Negotiation
+                </h3>
+                <p className="text-xs text-forest-mist-light leading-relaxed">
+                  Strong negotiation skills paired with an honest, low-pressure
+                  approach &mdash; helping clients move through offers with
+                  clarity.
+                </p>
+              </div>
+
+              <div className="mt-6 flex items-center justify-center">
+                <Quote className="w-8 h-8 text-terracotta/40 rotate-180" />
+              </div>
+            </motion.div>
+
+            {/* Card 4: Friendly & reliable */}
+            <motion.div
+              variants={cardVariants}
+              whileHover={{ y: -4 }}
+              className="relative"
+            >
+              <div className="bg-deep-forest p-6 rounded-brand shadow-xl text-center space-y-2 border border-deep-forest-muted">
+                <h3 className="text-base font-heading font-normal text-warm-ivory">
+                  Friendly &amp; Reliable
+                </h3>
+                <p className="text-xs text-forest-mist-light leading-relaxed">
+                  Clients can count on responsive communication and dependable
+                  follow-through, from the first conversation to closing day.
+                </p>
+              </div>
+
+              {/* Speech bubble tail indicator */}
+              <div className="w-0 h-0 border-l-[10px] border-l-transparent border-r-[10px] border-r-transparent border-t-[12px] border-t-deep-forest mx-auto -mt-0.5" />
+            </motion.div>
+
+          </div>
+
+          {/* ========================================== */}
+          {/* COLUMN 3 */}
+          {/* ========================================== */}
+          <div className="space-y-6">
+
+            {/* Card 5: Construction-informed inspection eye */}
+            <motion.div
+              variants={cardVariants}
+              whileHover={{ y: -4 }}
+              className="bg-deep-forest rounded-brand overflow-hidden shadow-xl border border-deep-forest-muted flex flex-col"
+            >
+              <div className="aspect-[4/5] overflow-hidden bg-forest-mist relative">
+                <img
+                  src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=600&q=80"
+                  alt="Manitoba home exterior"
+                  className="w-full h-full object-cover filter brightness-95"
+                />
+              </div>
+              <div className="p-5 text-center space-y-2 bg-deep-forest">
+                <p className="text-xs text-forest-mist-light leading-relaxed">
+                  Her construction background means she can spot craftsmanship
+                  &mdash; and potential red flags &mdash; that others might
+                  miss.
+                </p>
+              </div>
+            </motion.div>
+
+            {/* Card 6: Always reachable */}
+            <motion.div
+              variants={cardVariants}
+              whileHover={{ y: -4 }}
+              className="relative"
+            >
+              <div className="bg-deep-forest p-6 rounded-brand shadow-xl text-center space-y-3 pt-10 border border-deep-forest-muted relative">
+                <div className="absolute -top-6 left-1/2 -translate-x-1/2">
+                  <div className="w-12 h-12 rounded-full bg-terracotta/15 flex items-center justify-center border-2 border-terracotta/40 shadow-md">
+                    <MessageCircle className="w-5 h-5 text-terracotta" />
+                  </div>
+                </div>
+
+                <h3 className="text-sm font-heading font-normal text-warm-ivory pt-1">
+                  Always Reachable
+                </h3>
+                <p className="text-xs text-forest-mist-light leading-relaxed">
+                  Friendly, accessible, and quick to answer questions
+                  throughout the process.
+                </p>
+              </div>
+
+              <div className="w-0 h-0 border-l-[10px] border-l-transparent border-r-[10px] border-r-transparent border-t-[12px] border-t-deep-forest mx-auto -mt-0.5" />
+            </motion.div>
+
+          </div>
+
+          {/* ========================================== */}
+          {/* COLUMN 4 */}
+          {/* ========================================== */}
+          <div className="space-y-6">
+
+            {/* Card 7: Community-minded */}
+            <motion.div
+              variants={cardVariants}
+              whileHover={{ y: -4 }}
+              className="bg-deep-forest p-6 rounded-brand shadow-xl text-center space-y-2 pt-10 relative border border-deep-forest-muted"
+            >
+              <div className="absolute -top-7 left-1/2 -translate-x-1/2">
+                <div className="w-14 h-14 rounded-full bg-forest-mist flex items-center justify-center border-4 border-forest-mist shadow-lg">
+                  <Users className="w-6 h-6 text-terracotta" />
+                </div>
+              </div>
+
+              <h3 className="text-sm font-bold text-warm-ivory pt-2">
+                Community-Minded
+              </h3>
+              <p className="text-xs text-forest-mist-light leading-relaxed pt-1">
+                Actively involved locally &mdash; from community boards to
+                fundraisers to coaching youth sports.
+              </p>
+            </motion.div>
+
+            {/* Card 8: Communication throughout */}
+            <motion.div
+              variants={cardVariants}
+              whileHover={{ y: -4 }}
+              className="hidden lg:grid bg-deep-forest rounded-brand overflow-hidden shadow-xl grid-cols-12 border border-deep-forest-muted"
+            >
+              <div className="col-span-5 relative bg-forest-mist min-h-[160px]">
+                <img
+                  src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=400&q=80"
+                  alt="Rural Manitoba property"
+                  className="w-full h-full object-cover filter brightness-95"
+                />
+              </div>
+              <div className="col-span-7 p-5 flex flex-col justify-between space-y-3">
+                <div className="space-y-1">
+                  <Quote className="w-5 h-5 text-terracotta" />
+                  <p className="text-[11px] text-forest-mist-light leading-snug">
+                    Clear communication from listing to closing, whether
+                    it&rsquo;s a first home or a rural acreage.
+                  </p>
+                </div>
+              </div>
+            </motion.div>
+
+            {/* Card 9: Deep local roots */}
+            <motion.div
+              variants={cardVariants}
+              whileHover={{ y: -4 }}
+              className="hidden lg:grid bg-deep-forest rounded-brand p-6 shadow-xl grid-cols-12 gap-4 items-center border border-deep-forest-muted"
+            >
+              <div className="col-span-5 flex justify-center">
+                <div className="w-14 h-14 rounded-full bg-terracotta/15 flex items-center justify-center border-2 border-terracotta/40 shadow-md">
+                  <MapPin className="w-6 h-6 text-terracotta" />
+                </div>
+              </div>
+              <div className="col-span-7 space-y-1">
+                <p className="text-[11px] text-forest-mist-light leading-snug">
+                  Deep roots across Winnipeg and rural Manitoba give Kim a
+                  genuine feel for the communities she works in.
+                </p>
+              </div>
+            </motion.div>
+
+          </div>
+
         </motion.div>
+
       </div>
     </section>
   );
